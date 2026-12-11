@@ -2,6 +2,14 @@
 
 A lightweight personal expense tracker built with **Java 17 and Spring Boot**. Log what you spend and earn, set monthly budgets, and see where your money goes and how much you can still spend today. Each user has their own private data behind a login. It runs in about 230 MB of RAM with no Docker and no database server.
 
+## Software Dependability course project
+
+Base project: [BhonePyaeMin/secure-expense-tracker](https://github.com/BhonePyaeMin/secure-expense-tracker) (MIT), starting from commit `c38e40e`.
+
+Lab reports:
+
+- Lab 1: [CI/CD pipeline](CICD.md)
+
 ## Features
 
 **Expenses**
@@ -47,7 +55,7 @@ A lightweight personal expense tracker built with **Java 17 and Spring Boot**. L
 | Charts | Chart.js 4 from cdnjs, pinned with an SRI hash | No server memory, no build step |
 | Build | Maven (wrapper included) | No global install needed |
 | Tests | JUnit 5, MockMvc, DataJpaTest, Spring Security Test | 219 tests |
-| CI | GitHub Actions | Runs `./mvnw test` on every push |
+| CI | GitHub Actions | Builds and tests on pushes and pull requests to `main` (see [CICD.md](CICD.md)) |
 
 Deliberately left out to keep memory low: Actuator, Docker, a front-end framework, and any CSV, chart, or AI library on the server. The only dependencies beyond the Spring Boot starters are H2 and `spring-security-test`.
 
