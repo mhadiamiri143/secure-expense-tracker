@@ -1,0 +1,10 @@
+# Not needed for building the image, or must never end up inside it
+.git
+.github
+target
+data
+logs
+.env
+*.log
+.idea
+.vscode

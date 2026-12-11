@@ -9,6 +9,7 @@ Base project: [BhonePyaeMin/secure-expense-tracker](https://github.com/BhonePyae
 Lab reports:
 
 - Lab 1: [CI/CD pipeline](CICD.md)
+- Lab 2a: [Containerization](Docker.md)
 
 ## Features
 
@@ -57,7 +58,7 @@ Lab reports:
 | Tests | JUnit 5, MockMvc, DataJpaTest, Spring Security Test | 219 tests |
 | CI | GitHub Actions | Builds and tests on pushes and pull requests to `main` (see [CICD.md](CICD.md)) |
 
-Deliberately left out to keep memory low: Actuator, Docker, a front-end framework, and any CSV, chart, or AI library on the server. The only dependencies beyond the Spring Boot starters are H2 and `spring-security-test`.
+Deliberately left out of the base app to keep memory low: Actuator, a front-end framework, and any CSV, chart, or AI library on the server. The only dependencies beyond the Spring Boot starters are H2, the PostgreSQL driver (for [Docker Compose](Docker.md)) and `spring-security-test`.
 
 ## Architecture
 
