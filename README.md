@@ -10,6 +10,7 @@ Lab reports:
 
 - Lab 1: [CI/CD pipeline](CICD.md)
 - Lab 2a: [Containerization](Docker.md)
+- Lab 3: [Unit testing with JUnit and Mockito](testing.md)
 
 ## Features
 
@@ -294,6 +295,8 @@ The recurring-expense job runs at 00:05 every day; change it with `app.recurring
 
 Tests use a fresh in-memory database per test context, so they never touch `./data`.
 
+The course project added (Lab 3) pure unit tests that mock the repositories with Mockito and need no database or Spring context. The approach and results are in [testing.md](testing.md).
+
 | Test class | What it covers |
 |---|---|
 | `ExpenseRepositoryTest` | Month, category and search filters, wildcard escaping, pagination, grouped totals, owner scoping |
@@ -313,6 +316,10 @@ Tests use a fresh in-memory database per test context, so they never touch `./da
 | `TimeRulesTest` | "Today" follows Bangkok, not UTC: just after midnight, Oct 31 to Nov 1, Feb 29 |
 | `ProfilesTest` | Tests run on an in-memory database, the H2 console is off by default and on in `dev`, no password in the config files |
 | `ErrorPagesTest`, `LoggingPrivacyTest` | Friendly 404 and 500 pages with no stack trace or message; logs never contain amounts, notes or passwords |
+| `LoginAttemptServiceTest`, `LoginAttemptListenerTest` | Mocked: failed logins are counted and logged, the fifth locks the account, unknown names are ignored, a success resets the counter, events are forwarded |
+| `BudgetServiceTest`, `IncomeServiceTest`, `SavingsGoalServiceTest` | Mocked: create or update, not-found for other users' data, no over-withdrawal, audit entries, rounding of totals |
+| `AuditServiceTest`, `UserServiceTest`, `AppUserDetailsServiceTest` | Mocked: timestamps, 500-character limit, username normalizing, password only stored encoded, duplicate names, locked flag |
+| `CsvTest` | Escaping, formula-injection prefix, parsing quotes, line breaks, BOM and blank lines |
 | `UserLockoutTest`, `MoneyFormatterTest`, `DemoDataSeederTest`, `DatabaseInUseFailureAnalyzerTest`, `ExpenseTrackerApplicationTests` | Lockout math, ฿ formatting, demo seed, locked-database message, context starts |
 
 ## Security Notes
