@@ -126,9 +126,13 @@ class GoalsTest {
         assertThat(goalRepository.findById(goal.getId())).isPresent();
     }
 
+    /** Alice's only goal. Goals that other test classes left in the shared database are ignored. */
     private SavingsGoal onlyGoal() {
-        assertThat(goalRepository.findAll()).hasSize(1);
-        return goalRepository.findAll().get(0);
+        var goals = goalRepository.findAll().stream()
+                .filter(g -> g.getOwner().getId().equals(alice.getId()))
+                .toList();
+        assertThat(goals).hasSize(1);
+        return goals.get(0);
     }
 
     private java.util.List<AuditAction> auditActions() {

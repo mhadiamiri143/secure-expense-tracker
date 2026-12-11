@@ -35,6 +35,10 @@ The original project had a workflow that ran `./mvnw test` on Java 17. For this 
 - Test reports are kept for 14 days to help find the cause of a failure.
 - Pull requests are checked before they are merged.
 
+## A fault the pipeline found
+
+The first run failed: 1 of 219 tests, `GoalsTest.createAGoalAndSaveTowardIt`, expected one savings goal and found two. `LoggingPrivacyTest` saves a goal without removing it, and both classes share one in-memory test database, so the result depended on the order in which the classes ran. `GoalsTest` now looks only at the goals of its own test user.
+
 ## Security
 
 - `GITHUB_TOKEN` has read-only access to the repository.
