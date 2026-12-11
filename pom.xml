@@ -18,6 +18,9 @@
 
     <properties>
         <java.version>17</java.version>
+        <!-- Versions required by the course (Lab 3); these override Spring Boot's managed versions -->
+        <junit-jupiter.version>6.1.3</junit-jupiter.version>
+        <mockito.version>5.24.0</mockito.version>
     </properties>
 
     <dependencies>
