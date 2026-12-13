@@ -1,5 +1,9 @@
 # Expense Tracker
 
+[![CI/CD Pipeline](https://github.com/mhadiamiri143/secure-expense-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/mhadiamiri143/secure-expense-tracker/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/mhadiamiri143/secure-expense-tracker/graph/badge.svg)](https://codecov.io/gh/mhadiamiri143/secure-expense-tracker)
+[![PiTest mutation testing](https://github.com/mhadiamiri143/secure-expense-tracker/actions/workflows/mutation.yml/badge.svg)](https://github.com/mhadiamiri143/secure-expense-tracker/actions/workflows/mutation.yml)
+
 A lightweight personal expense tracker built with **Java 17 and Spring Boot**. Log what you spend and earn, set monthly budgets, and see where your money goes and how much you can still spend today. Each user has their own private data behind a login. It runs in about 230 MB of RAM with no Docker and no database server.
 
 ## Software Dependability course project
