@@ -34,6 +34,9 @@ The build fails (`BUILD FAILURE`, "Rule violated") if any package is below a lim
 | service | 0.96 | 0.86 |
 | web | 0.89 | 0.84 |
 
+### CodeCov view
+CodeCov shows **91.01%** (1631 of 1792 lines) for `main`. The numbers differ from JaCoCo because CodeCov counts a line as covered only if all its branches ran; 68 lines are "partial" (only some branches tested). 1631 fully covered + 68 partial = 1699 lines JaCoCo counts as covered (94.8%). Both come from the same JaCoCo XML report.
+
 ## What happened (first run failed)
 The first `verify` run failed two gates:
 1. Package `com.example.expenses` had 0% line and class coverage. It only contains `ExpenseTrackerApplication`, whose only code is `main()` that starts the server. Running it in a unit test would start the whole application, so this one class is excluded from the JaCoCo report and check (with a comment in `pom.xml`). No other class is excluded.
