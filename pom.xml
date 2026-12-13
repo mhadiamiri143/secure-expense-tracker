@@ -188,6 +188,8 @@
                     <timeoutConstant>5000</timeoutConstant>
                     <timeoutFactor>1.5</timeoutFactor>
                     <threads>2</threads>
+                    <!-- PiTest would copy surefire's "@{argLine}" literally and fail; its own JVM does not need it -->
+                    <parseSurefireArgLine>false</parseSurefireArgLine>
                     <timestampedReports>false</timestampedReports>
                     <outputFormats>
                         <outputFormat>HTML</outputFormat>

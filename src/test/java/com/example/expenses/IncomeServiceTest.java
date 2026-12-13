@@ -19,14 +19,13 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.YearMonth;
+import java.util.List;
 import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.AdditionalAnswers.returnsFirstArg;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -84,14 +83,31 @@ class IncomeServiceTest {
         form.setAmount(new BigDecimal("25000.00"));
         form.setDate(FIRST);
 
-        service.add(USER_ID, form);
+        Income added = service.add(USER_ID, form);
 
         ArgumentCaptor<Income> saved = ArgumentCaptor.forClass(Income.class);
         verify(incomeRepository).save(saved.capture());
+        assertThat(added).isSameAs(saved.getValue());
         assertThat(saved.getValue().getSource()).isEqualTo("Salary");
         assertThat(saved.getValue().getAmount()).isEqualByComparingTo("25000.00");
         assertThat(saved.getValue().getOwner()).isSameAs(alice);
-        verify(auditService).record(eq(USER_ID), eq(AuditAction.INCOME_ADDED), anyString());
+        verify(auditService).record(USER_ID, AuditAction.INCOME_ADDED, "#null Salary (25000.00, 2026-10-01)");
+    }
+
+    @Test
+    void findForMonthAsksForTheWholeMonth() {
+        List<Income> incomes = List.of(new Income(alice, new BigDecimal("1.00"), "Gift", FIRST));
+        when(incomeRepository.findAllByOwnerIdAndDateBetweenOrderByDateDescIdDesc(USER_ID, FIRST, LAST))
+                .thenReturn(incomes);
+
+        assertThat(service.findForMonth(USER_ID, OCTOBER)).isSameAs(incomes);
+    }
+
+    @Test
+    void previousSourcesComeFromTheRepository() {
+        when(incomeRepository.findSources(USER_ID)).thenReturn(List.of("Salary", "Gift"));
+
+        assertThat(service.previousSources(USER_ID)).containsExactly("Salary", "Gift");
     }
 
     @Test
@@ -102,7 +118,7 @@ class IncomeServiceTest {
         service.delete(USER_ID, 9L);
 
         verify(incomeRepository).delete(income);
-        verify(auditService).record(eq(USER_ID), eq(AuditAction.INCOME_DELETED), anyString());
+        verify(auditService).record(USER_ID, AuditAction.INCOME_DELETED, "#null Gift (500.00, 2026-10-01)");
     }
 
     @Test
