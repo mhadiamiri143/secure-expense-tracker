@@ -30,7 +30,7 @@ jobs:
 
       # Fails the build if mutation score or coverage is below 80%
       - name: Run PiTest
-        run: ./mvnw -B -ntp org.pitest:pitest-maven:mutationCoverage
+        run: ./mvnw -B -ntp test-compile org.pitest:pitest-maven:mutationCoverage
 
       - name: Upload PiTest report
         if: always()
