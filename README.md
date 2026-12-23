@@ -17,6 +17,8 @@ Lab reports:
 - Lab 3: [Unit testing with JUnit and Mockito](testing.md)
 - Lab 4: [Code coverage (JaCoCo)](coverage.md) and [Mutation testing (PiTest)](mutation.md)
 
+- Lab 7: [Code security analysis](security.md)
+
 ## Features
 
 **Expenses**
