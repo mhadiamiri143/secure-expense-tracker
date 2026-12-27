@@ -16,8 +16,8 @@ Lab reports:
 - Lab 2a: [Containerization](Docker.md)
 - Lab 3: [Unit testing with JUnit and Mockito](testing.md)
 - Lab 4: [Code coverage (JaCoCo)](coverage.md) and [Mutation testing (PiTest)](mutation.md)
-
 - Lab 7: [Code security analysis](security.md)
+- Lab 8: [Secret scanning, vulnerability management and code quality](Security_and_Quality.md)
 
 ## Features
 
